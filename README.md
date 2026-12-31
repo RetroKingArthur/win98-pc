@@ -84,9 +84,9 @@ The Wi-Fi and Ethernet drivers each come with a viewer (`ATHLOOK.EXE`,
   window.
 
 **Laptop Manager** (`LAPMGR.EXE`)
-- Processor speed: Auto (full speed only while busy), Eco (always
-  0.99 GHz) or Performance (always 1.66 GHz); the processor halts when
-  Windows is idle.
+- Processor speed: Auto (full speed only while busy) or one fixed speed:
+  1.00 or 1.66 GHz, on the Samsung N150 also 1.16, 1.33 and 1.50 GHz. The
+  processor halts when Windows is idle.
 - The processor's temperature.
 - A power icon: a plug on mains power, otherwise the battery and how full it
   is (the charge in its tooltip); "Show battery" turns it off. Warnings at
