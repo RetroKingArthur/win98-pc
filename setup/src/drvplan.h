@@ -95,13 +95,15 @@ char fix_reader_letter(const struct dev *d);
  * Drivers are chosen by the devices found, on any computer; the machine
  * decides only what belongs to one model: its LCD panel, its touchpad's
  * name, and the programs that hold a laptop's own numbers (FnKeys and Laptop
- * Manager: embedded controller, backlight, battery). */
+ * Manager: embedded controller, backlight, battery), each only where
+ * win98-laptop has a build of it for that model. */
 enum { MACHINE_OTHER, MACHINE_VAIO_VPCW11, MACHINE_SAMSUNG_N450 };
 struct machine {
     int id;
     const char *subsys;         /* in its devices' keys: "SUBSYS_9064104D" */
     const char *name;           /* "Sony VAIO VPCW11S1E" */
-    int laptop_tools;           /* FnKeys and Laptop Manager know this model */
+    int lapmgr;                 /* Laptop Manager knows this model */
+    int fnkeys;                 /* and FnKeys does */
 };
 const struct machine *machine_of(const struct scan_result *r);  /* never 0 */
 

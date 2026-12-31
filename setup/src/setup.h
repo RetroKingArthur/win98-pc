@@ -18,6 +18,8 @@
 #define RES_FNKEYS   108
 #define RES_FNHOOK   109
 #define RES_W98KEYS  110
+#define RES_LAPMGR_N150  111     /* the Samsung N150's own builds of these two */
+#define RES_W98KEYS_N150 112
 #define RES_W98WIFI  303
 #define RES_NETTRAY  304
 #define RES_W98BT    305

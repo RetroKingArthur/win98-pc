@@ -1,0 +1,7 @@
+Built from https://github.com/simaitis-arturas/win98-laptop.git
+Commit: 74a505f89d5a089efabeedd1781a8f6b36551fe5
+Date: 2026-12-31
+Subject: Merge pull request #3 from RetroKingArthur/samsung-n150-battery
+
+with its build.sh. The same commit builds these files byte for byte;
+MACHINE=samsung-n150 ./update.sh --check win98-laptop compares them.

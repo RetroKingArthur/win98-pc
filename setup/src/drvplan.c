@@ -311,10 +311,11 @@ static int already_named(const struct dev *d)
 }
 
 static const struct machine machines[] = {
-    { MACHINE_VAIO_VPCW11, "SUBSYS_9064104D", "Sony VAIO VPCW11S1E", 1 },
-    /* Atom N450, GMA 3150, NM10. No machine file in win98-laptop yet */
-    { MACHINE_SAMSUNG_N450, "SUBSYS_C072144D", "Samsung netbook (Atom N450)", 0 },
-    { MACHINE_OTHER, "", "this computer", 0 },
+    { MACHINE_VAIO_VPCW11, "SUBSYS_9064104D", "Sony VAIO VPCW11S1E", 1, 1 },
+    /* the N150: Atom N450, GMA 3150, NM10. Its machine file in win98-laptop has
+     * the battery only: its BIOS handles the Fn keys itself */
+    { MACHINE_SAMSUNG_N450, "SUBSYS_C072144D", "Samsung netbook (Atom N450)", 1, 0 },
+    { MACHINE_OTHER, "", "this computer", 0, 0 },
 };
 
 const struct machine *machine_of(const struct scan_result *r)

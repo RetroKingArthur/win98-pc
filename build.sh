@@ -33,7 +33,9 @@ crlf() { perl -pe 's/\r?\n/\r\n/' "$1" > "$2"; }
 # what it builds, grouped into drivers/ and programs/ as on the stick; its
 # SOURCE.TXT names the commit (update.sh refreshes them, and checks them
 # against their source)
-# MACHINE picks the model; the VAIO VPCW11S1E is the only one so far.
+# MACHINE picks the model; the VAIO VPCW11S1E is the only complete one.
+# machines/samsung-n150/ has only what differs there: its Laptop Manager, which
+# goes on the stick beside the VAIO's. Setup picks by machine.
 machine=${MACHINE:-sony-vaio-vpcw11s1e}
 L=$root/machines/$machine
 [ -d "$L" ] || { echo "no machines/$machine" >&2; exit 1; }
@@ -42,7 +44,8 @@ NET=$L/win98-net
 CARD=$L/win98-card
 CAM=$L/win98-cam
 LAP=$L/win98-laptop
-for f in "$NET/SOURCE.TXT" "$CARD/SOURCE.TXT" "$CAM/SOURCE.TXT" "$LAP/SOURCE.TXT"; do
+N150=$root/machines/samsung-n150/win98-laptop
+for f in "$NET/SOURCE.TXT" "$CARD/SOURCE.TXT" "$CAM/SOURCE.TXT" "$LAP/SOURCE.TXT" "$N150/SOURCE.TXT"; do
     echo "== $(sed -n 's/^Built from //p;s/^Commit: //p' "$f" | tr -d '\r' | tr '\n' ' ')"
 done
 
@@ -58,11 +61,12 @@ mkdir -p "$G" "$R/System-Devices" "$R/Ricoh-SD" "$R/Webcam" "$R/Memory-Stick" \
          "$R/Ethernet" "$R/Wi-Fi-Atheros-AR9285" "$R/Bluetooth" "$R/Audio-HDA" "$R/Display-Velocity9x"
 "$root/setup/build.sh" "$S"
 # one folder per program, with the DLL and VxD it uses
-mkdir -p "$G/Network-Tray" "$G/BtTray" "$G/Camera" "$G/Laptop-Manager" "$G/FnKeys"
+mkdir -p "$G/Network-Tray" "$G/BtTray" "$G/Camera" "$G/Laptop-Manager/Samsung-N150" "$G/FnKeys"
 cp "$NET/programs/network-tray/NETTRAY.EXE" "$NET/programs/network-tray/W98WIFI.VXD" "$G/Network-Tray/"
 cp "$NET/programs/bttray/BTTRAY.EXE" "$G/BtTray/"
 cp "$CAM/programs/camera/CAMERA.EXE" "$G/Camera/"
 cp "$LAP/programs/laptop-manager/LAPMGR.EXE" "$LAP/programs/laptop-manager/W98CPU.VXD" "$G/Laptop-Manager/"
+cp "$N150/programs/laptop-manager/LAPMGR.EXE" "$N150/programs/laptop-manager/W98KEYS.VXD" "$G/Laptop-Manager/Samsung-N150/"
 cp "$LAP/programs/fnkeys/FNKEYS.EXE" "$LAP/programs/fnkeys/FNHOOK.DLL" "$LAP/programs/fnkeys/W98KEYS.VXD" "$G/FnKeys/"
 cp "$s/SYSNUL98.INF" "$s/VAIOLCD.INF" "$R/System-Devices/"
 cp "$CARD/drivers/sd-card/RICOHSD.MPD" "$CARD/drivers/sd-card/RICOHSD.INF" "$R/Ricoh-SD/"

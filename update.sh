@@ -13,7 +13,9 @@
 # repository builds byte-identical files from the same commit, so that is
 # all it takes to check them.
 #
-# MACHINE picks the model (default sony-vaio-vpcw11s1e).
+# MACHINE picks the model (default sony-vaio-vpcw11s1e). samsung-n150 has only
+# what differs there, its own builds from win98-laptop:
+#   MACHINE=samsung-n150 ./update.sh win98-laptop
 #
 #   ./update.sh win98-net|win98-card|win98-cam|win98-laptop [checkout]
 #       build that repository where it is checked out (default: next to
@@ -63,9 +65,14 @@ win98-laptop)
     echo "usage: $0 [--check] win98-net|win98-card|win98-cam|win98-laptop [checkout]" >&2
     exit 2 ;;
 esac
+machine=${MACHINE:-sony-vaio-vpcw11s1e}
+if [ "$machine" = samsung-n150 ]; then
+    [ "$repo" = win98-laptop ] || { echo "samsung-n150 has no files of its own from $repo" >&2; exit 2; }
+    files="build/samsung-n150/LAPMGR.EXE  programs/laptop-manager
+           build/samsung-n150/W98KEYS.VXD programs/laptop-manager"
+fi
 src=$(cd "${2:-$root/../$repo}" && pwd)
 git -C "$src" rev-parse --git-dir >/dev/null
-machine=${MACHINE:-sony-vaio-vpcw11s1e}
 [ -d "$root/machines/$machine" ] || { echo "no machines/$machine" >&2; exit 1; }
 rel=machines/$machine/$repo
 dst=$root/$rel
@@ -127,6 +134,7 @@ url=$(git -C "$src" remote get-url origin)
     printf 'Subject: %s\r\n' "$(git -C "$src" log -1 --format=%s "$commit")"
     printf '\r\n'
     printf 'with its build.sh. The same commit builds these files byte for byte;\r\n'
+    [ "$machine" = sony-vaio-vpcw11s1e ] || printf 'MACHINE=%s ' "$machine"
     printf './update.sh --check %s compares them.\r\n' "$repo"
 } > "$dst/SOURCE.TXT"
 echo "$rel: $(git -C "$src" log -1 --format='%h %s' "$commit")"
