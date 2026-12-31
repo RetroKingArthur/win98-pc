@@ -36,8 +36,10 @@ PROGRAMS (Start > Programs > WIN98PC)
                   video, into My Documents\Camera.
   Laptop Manager  the chip icon next to the clock: processor speed and
                   temperature, the battery icon, Fn Lock, the card
-                  drives (M: Memory Stick, S: SD card).
+                  drives (M: Memory Stick, S: SD card). On the Samsung,
+                  click the battery icon for its details.
   FnKeys          Fn+F2 mute, Fn+F3 / F4 volume, Fn+F5 / F6 brightness.
+                  VAIO only.
 
 DRIVERS (in the Drivers folder)
   Wi-Fi, Ethernet, Bluetooth, camera, SD card, Memory Stick, sound

@@ -8,15 +8,15 @@ Supported machines:
 - Sony VAIO VPCW11S1E netbook (Atom N280, Intel 945GSE / ICH7-M)
 - Samsung Atom N450 netbook (Intel GMA 3150 / NM10, subsystem `144D:C072`),
   in progress: the Wi-Fi driver starts, and the sound, camera and display
-  drivers install; Bluetooth, the wired network (Marvell 88E8040), the Fn
-  keys and the battery are open
+  drivers install, and Laptop Manager shows the battery; Bluetooth, the
+  wired network (Marvell 88E8040) and the Fn keys are open
 
 One package, WIN98PC, for all of them. Its Setup looks at the devices the
 computer has and offers the drivers for those; it knows the machine by the
 subsystem id of its devices, and offers what belongs to one model (the
-VAIO's LCD panel, FnKeys and Laptop Manager) only there. The files it
-installs are in `machines/sony-vaio-vpcw11s1e/` for now: the Samsung has
-no files of its own yet.
+VAIO's LCD panel and FnKeys, each laptop's own Laptop Manager) only there.
+The files it installs are in `machines/sony-vaio-vpcw11s1e/`; what differs
+on the Samsung, its Laptop Manager, is in `machines/samsung-n150/`.
 
 Unofficial: not made or supported by Sony, Atheros, Ricoh, Chicony or
 Microsoft.
@@ -93,6 +93,9 @@ The Wi-Fi and Ethernet drivers each come with a viewer (`ATHLOOK.EXE`,
   10% and 5%. Without ACPI, Windows does not know the battery, so Laptop
   Manager reads it through FnKeys' `W98KEYS.VXD`: FnKeys has to be
   installed for the icon and the warnings.
+- On the Samsung N150, Setup installs its own build, with its own
+  `W98KEYS.VXD`: FnKeys is not needed (nor offered), and a click on the
+  battery shows its charge, health and power. No Fn Lock there.
 - Fn Lock.
 - Hides the SD and Memory Stick drives while their slots are empty, and sets
   their drive letters.

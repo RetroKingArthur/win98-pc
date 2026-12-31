@@ -226,6 +226,8 @@ static const struct { int id; const char *path; } src_files[] = {
     { RES_CAMERA,      "Programs\\Camera\\CAMERA.EXE" },
     { RES_LAPMGR,      "Programs\\Laptop-Manager\\LAPMGR.EXE" },
     { RES_W98CPU,      "Programs\\Laptop-Manager\\W98CPU.VXD" },
+    { RES_LAPMGR_N150, "Programs\\Laptop-Manager\\Samsung-N150\\LAPMGR.EXE" },
+    { RES_W98KEYS_N150, "Programs\\Laptop-Manager\\Samsung-N150\\W98KEYS.VXD" },
     { RES_FNKEYS,      "Programs\\FnKeys\\FNKEYS.EXE" },
     { RES_FNHOOK,      "Programs\\FnKeys\\FNHOOK.DLL" },
     { RES_W98KEYS,     "Programs\\FnKeys\\W98KEYS.VXD" },
@@ -571,7 +573,7 @@ static int rec_state(int recorded, const char *ver)
 
 enum { IN_DIR, IN_SYSTEM };         /* a file's place: the programs' folder, Windows' SYSTEM folder */
 enum { FOR_ALL, FOR_WIFI, FOR_BT,   /* offered on every computer, or only with that hardware */
-       FOR_LAPTOP };                /* only on a laptop model FnKeys and Laptop Manager know */
+       FOR_LAPMGR, FOR_FNKEYS };    /* only on a laptop model that program knows */
 #define APP_FILES 3
 
 /* One program: its files, how it starts and its shortcut. To add a program,
@@ -612,11 +614,11 @@ static struct app apps[] = {
       "Processor speed (Auto, Eco, Performance), Fn Lock and a battery icon, next to the clock.",
       { { RES_LAPMGR, IN_DIR, "LAPMGR.EXE" }, { RES_W98CPU, IN_SYSTEM, "W98CPU.VXD" } },
       "LaptopManager", 0, 1, "Laptop Manager.lnk", "Processor speed and temperature in the tray; Fn Lock",
-      "LaptopManagerMain", FOR_LAPTOP, 0, "Software\\LaptopManager" },
+      "LaptopManagerMain", FOR_LAPMGR, 0, "Software\\LaptopManager" },
     { "FnKeys", "FnKeys", "Makes the Fn keys work: volume, mute and screen brightness.",
       { { RES_FNKEYS, IN_DIR, "FNKEYS.EXE" }, { RES_FNHOOK, IN_DIR, "FNHOOK.DLL" },
         { RES_W98KEYS, IN_SYSTEM, "W98KEYS.VXD" } },
-      "FnKeys", 0, 1, 0, 0, "FnKeysMain", FOR_LAPTOP, 1, "Software\\FnKeys" },
+      "FnKeys", 0, 1, 0, 0, "FnKeysMain", FOR_FNKEYS, 1, "Software\\FnKeys" },
     { "ReadMe", "", "",
       { { RES_README, IN_DIR, "README.TXT" } },
       0, 0, 0, "Read Me.lnk", "What WIN98PC Setup installed and how to use it", 0, FOR_ALL, 0 },
@@ -632,7 +634,31 @@ static const char *fix_name(const struct fix *f);
 static int app_offered(const struct app *a)
 {
     return a->needs == FOR_WIFI ? have_wifi_card() : a->needs == FOR_BT ? have_bt_radio() :
-           a->needs == FOR_LAPTOP ? machine_of(&scan)->laptop_tools : 1;
+           a->needs == FOR_LAPMGR ? machine_of(&scan)->lapmgr :
+           a->needs == FOR_FNKEYS ? machine_of(&scan)->fnkeys : 1;
+}
+
+/* A model with its own build of a program: the table's entry is changed to it
+ * before anything uses it. The Samsung's Laptop Manager reads the battery
+ * through its own W98KEYS.VXD; there is no FnKeys there to bring one. */
+static void apps_for_machine(void)
+{
+    int i;
+    if (machine_of(&scan)->id != MACHINE_SAMSUNG_N450)
+        return;
+    for (i = 0; i < NAPPS; i++) {
+        struct app *a = &apps[i];
+        if (a->needs != FOR_LAPMGR)
+            continue;
+        a->desc = "Processor speed (Auto, Eco, Performance) and a battery icon, next to the clock; "
+                  "click the battery for its details.";
+        a->lnk_desc = "Processor speed, temperature and battery in the tray";
+        a->files[0].res = RES_LAPMGR_N150;
+        a->files[2].res = RES_W98KEYS_N150;
+        a->files[2].where = IN_SYSTEM;
+        a->files[2].name = "W98KEYS.VXD";
+        a->wait_driver = 1;
+    }
 }
 
 /* where file f of a program goes */
@@ -1539,6 +1565,7 @@ static void wizard(int show)
     reg_get(HKEY_LOCAL_MACHINE, REG_APP, "Version", prev_version, sizeof(prev_version));
     detect_installed();
     opt.bt_drv = have_bt_radio() && inst.bt_drv != CS_DONE;
+    apps_for_machine();
     for (i = 0; i < NAPPS; i++) {
         apps[i].state = app_state(&apps[i]);
         apps[i].want = !apps[i].name[0] || (app_offered(&apps[i]) && apps[i].state != CS_DONE);
