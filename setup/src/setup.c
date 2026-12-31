@@ -611,7 +611,7 @@ static struct app apps[] = {
       0, 0, 0, "Camera.lnk", "Live picture from the camera; take pictures and record video", "WIN98PCCamera",
       FOR_ALL, 0, "Software\\WIN98PC\\Camera" },
     { "LaptopManager", "Laptop Manager",
-      "Processor speed (Auto, Eco, Performance), Fn Lock and a battery icon, next to the clock.",
+      "Processor speed (Auto or fixed), Fn Lock and a battery icon, next to the clock.",
       { { RES_LAPMGR, IN_DIR, "LAPMGR.EXE" }, { RES_W98CPU, IN_SYSTEM, "W98CPU.VXD" } },
       "LaptopManager", 0, 1, "Laptop Manager.lnk", "Processor speed and temperature in the tray; Fn Lock",
       "LaptopManagerMain", FOR_LAPMGR, 0, "Software\\LaptopManager" },
@@ -650,7 +650,7 @@ static void apps_for_machine(void)
         struct app *a = &apps[i];
         if (a->needs != FOR_LAPMGR)
             continue;
-        a->desc = "Processor speed (Auto, Eco, Performance) and a battery icon, next to the clock; "
+        a->desc = "Processor speed (Auto or one of five) and a battery icon, next to the clock; "
                   "click the battery for its details.";
         a->lnk_desc = "Processor speed, temperature and battery in the tray";
         a->files[0].res = RES_LAPMGR_N150;
