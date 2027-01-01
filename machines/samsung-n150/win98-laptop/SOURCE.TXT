@@ -1,7 +1,0 @@
-Built from https://github.com/simaitis-arturas/win98-laptop.git
-Commit: a51a0002cc747b297883b5342e86c04745437eac
-Date: 2026-12-31
-Subject: Merge pull request #4 from RetroKingArthur/cpu-speed-steps
-
-with its build.sh. The same commit builds these files byte for byte;
-MACHINE=samsung-n150 ./update.sh --check win98-laptop compares them.

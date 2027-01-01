@@ -1,7 +1,0 @@
-Built from https://github.com/simaitis-arturas/win98-card.git
-Commit: c3e085f2bfe90ff9159d99a11a3f3d9becd1b387
-Date: 2026-12-03
-Subject: Name the package WIN98PC, not VAIO98
-
-with its build.sh. The same commit builds these files byte for byte;
-./update.sh --check win98-card compares them.
